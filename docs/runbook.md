@@ -12,7 +12,7 @@ Wait a minute, log back in, then check each item:
 
 ```bash
 # 1. All three containers are up and the healthchecks pass
-cd /home/webadmin/Website/docker && docker compose ps
+cd /home/element665/Website/docker && docker compose ps
 #    site and cloudflared should say (healthy); nginx-exporter should be Up
 
 # 2. The running image is the last deployed commit

@@ -38,7 +38,7 @@ sudo ufw allow from <PROM_IP> to any port 9100 proto tcp
 **Ports 2000 and 9113** are published by Docker, and **Docker-published ports bypass the host's INPUT rules, and therefore ufw**: without extra rules they are open to the whole LAN. The place for rules about them is Docker's `DOCKER-USER` chain, which only exists once Docker is running and is not managed by ufw. `metrics-firewall.sh` adds the rules (idempotently) and `metrics-firewall.service` runs it after Docker starts, so they survive reboots and Docker restarts:
 
 ```bash
-cd /home/webadmin/Website && git pull          # CI also does this on every deploy
+cd /home/element665/Website && git pull          # CI also does this on every deploy
 sudo install -m 755 monitoring/metrics-firewall.sh /usr/local/sbin/metrics-firewall.sh
 sudo install -m 644 monitoring/metrics-firewall.service /etc/systemd/system/metrics-firewall.service
 echo 'PROM_IP=<PROM_IP>' | sudo tee /etc/default/metrics-firewall      # kept out of the repo

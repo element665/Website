@@ -59,9 +59,10 @@ jobs:
       - name: Compose file is valid and third-party images exist
         run: |
           cp docker/tunnel.env.example docker/tunnel.env
+          cp docker/grafana.env.example docker/grafana.env
           cd docker
           docker compose config -q
-          docker compose pull nginx-exporter cloudflared
+          docker compose pull nginx-exporter cloudflared prometheus grafana node-exporter
 
       - name: Container logs (on failure)
         if: failure()
@@ -112,13 +113,13 @@ jobs:
           envs: IMAGE_TAG
           script: |
             set -eu
-            cd /home/webadmin/Website
+            cd "$HOME/Website"
 
             # Put the server's checkout on the exact commit being deployed, so docker-compose.yaml
             # always matches the image. Hand edits to tracked files are discarded; untracked and
             # git-ignored files (.env, tunnel.env) are not touched by reset --hard.
             if ! git fetch --quiet origin main; then
-              echo "git fetch failed. On the server, 'git remote -v' in /home/webadmin/Website must show a reachable (https) remote." >&2
+              echo "git fetch failed. On the server, 'git remote -v' in ~/Website must show a reachable (https) remote." >&2
               exit 1
             fi
             git reset --hard "${IMAGE_TAG}"
