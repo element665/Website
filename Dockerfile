@@ -23,6 +23,6 @@ COPY --from=images /out/ /out/assets/images/
 RUN python3 /opt/stamp_assets.py /out
 
 # Stage 3: the image that actually ships.
-FROM nginx:1.31.8-alpine
+FROM nginx:1.31.10-alpine
 COPY --from=assemble /out/ /usr/share/nginx/html/
 COPY default.conf /etc/nginx/conf.d/default.conf
