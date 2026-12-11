@@ -1,10 +1,10 @@
 # Portfolio Infrastructure
 
-I deploy my camera portfolio as an NGINX container on a VPS.
+I first hosted my camera and Steadicam portfolio on a home server to learn how to package a site in Docker and deploy it through a CI/CD pipeline. Then local power outages took the site offline. Clients use it to review my work, so losing power at home meant losing the portfolio they came to see.
 
-- **Deployment.** The [GitHub Actions workflow](.github/workflows/docker-image.yml) runs [HTTP smoke tests](scripts/smoke-test.sh) before publishing the image tagged with the commit SHA. The deploy job uses SSH over Tailscale to start that version with Docker Compose. [Build and deployment for `be2022c`](https://github.com/element665/Website/actions/runs/46858974964) both passed.
-- **Rollback.** If Compose fails its startup checks, the workflow attempts to restart the previous image when a different tag was recorded. The deploy job reports failure so the release can be investigated.
-- **Monitoring.** The [Prometheus alert rules](monitoring/alerts.yml) distinguish a disconnected Cloudflare tunnel from an unreachable metrics endpoint. The [recovery runbook](docs/runbook.md) lists the checks I use after a host restart.
+I moved the site to a small VPS. The predictable monthly bill was worth taking home power out of the equation. Docker Compose keeps the footprint small enough for one server. Visitors reach NGINX through an outbound Cloudflare Tunnel, and I use SSH over Tailscale to manage deployments.
+
+The [deployment workflow](.github/workflows/docker-image.yml) runs [HTTP smoke tests](scripts/smoke-test.sh) and attempts to restore the previous image if startup checks fail and a prior tag is available. You can inspect a [successful deployment](https://github.com/element665/Website/actions/runs/46858974964), the [Prometheus alert rules](monitoring/alerts.yml), and my [recovery runbook](docs/runbook.md).
 
 <div align="center">
 
@@ -22,18 +22,6 @@ I deploy my camera portfolio as an NGINX container on a VPS.
 [![CI](https://img.shields.io/github/actions/workflow/status/element665/Website/docker-image.yml?branch=main&style=flat-square&label=CI)](https://github.com/element665/Website/actions/workflows/docker-image.yml)
 
 </div>
-
----
-
-## What This Is
-
-This repository hosts the infrastructure for my personal portfolio — a site I use with real clients as a **camera and Steadicam operator**.
-
-The site itself is simple. The infrastructure is the point.
-
-Every decision here — from container strategy to networking model — was made the same way I'd make it in a professional engineering environment: **weighing security, cost, reliability, and maintainability against each other**, and being able to defend the outcome.
-
-This is a career-transition project. It is also a production system I actively depend on.
 
 ---
 
