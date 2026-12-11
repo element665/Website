@@ -1,17 +1,12 @@
-<div align="center">
-
-```
-██████╗ ███████╗██╗   ██╗ ██████╗ ██████╗ ███████╗
-██╔══██╗██╔════╝██║   ██║██╔═══██╗██╔══██╗██╔════╝
-██║  ██║█████╗  ██║   ██║██║   ██║██████╔╝███████╗
-██║  ██║██╔══╝  ╚██╗ ██╔╝██║   ██║██╔═══╝ ╚════██║
-██████╔╝███████╗ ╚████╔╝ ╚██████╔╝██║     ███████║
-╚═════╝ ╚══════╝  ╚═══╝   ╚═════╝ ╚═╝     ╚══════╝
-```
-
 # Portfolio Infrastructure
 
-### A static site that proves I can think in systems — not just tools.
+I deploy my camera portfolio as an NGINX container on a VPS.
+
+- **Deployment.** The [GitHub Actions workflow](.github/workflows/docker-image.yml) runs [HTTP smoke tests](scripts/smoke-test.sh) before publishing the image tagged with the commit SHA. The deploy job uses SSH over Tailscale to start that version with Docker Compose. [Build and deployment for `be2022c`](https://github.com/element665/Website/actions/runs/46858974964) both passed.
+- **Rollback.** If Compose fails its startup checks, the workflow attempts to restart the previous image when a different tag was recorded. The deploy job reports failure so the release can be investigated.
+- **Monitoring.** The [Prometheus alert rules](monitoring/alerts.yml) distinguish a disconnected Cloudflare tunnel from an unreachable metrics endpoint. The [recovery runbook](docs/runbook.md) lists the checks I use after a host restart.
+
+<div align="center">
 
 **Live site: [peterimkus.com](https://peterimkus.com)** — served from the infrastructure described below.
 
